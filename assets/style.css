@@ -1,0 +1,118 @@
+/* =====================================
+   SKILLSYNC AI - VERSION 10.1
+   Professional SaaS UI Theme
+===================================== */
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --background: #f5f7fc;
+    --text: #172033;
+    --muted: #64748b;
+}
+
+/* Main application */
+.stApp {
+    background: var(--background);
+    color: var(--text);
+}
+
+/* Main content spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1400px;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: #111827;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #f8fafc;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+    color: #172033;
+    font-weight: 700;
+}
+
+/* Buttons */
+.stButton>button {
+    background: linear-gradient(135deg,
+            #6366f1,
+            #4f46e5);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.55rem 1.2rem;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.stButton>button:hover {
+    background: #4338ca;
+    color: white;
+    border: none;
+    transform: translateY(-2px);
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+/* Input fields */
+.stTextInput input,
+.stTextArea textarea {
+    border-radius: 9px;
+}
+
+/* Select boxes */
+.stSelectbox>div>div {
+    border-radius: 9px;
+}
+
+/* File uploader */
+div[data-testid="stFileUploader"] {
+    background: white;
+    border: 1px dashed #a5b4fc;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* Expanders */
+div[data-testid="stExpander"] {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+/* Dataframes */
+div[data-testid="stDataFrame"] {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Horizontal separators */
+hr {
+    border-color: #e2e8f0;
+}
+
+/* Links */
+a {
+    color: #4f46e5 !important;
+}
+
+/* Success and information messages */
+div[data-testid="stAlert"] {
+    border-radius: 10px;
+}

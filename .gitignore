@@ -1,0 +1,20 @@
+
+# API keys and secrets
+.env
+.streamlit/secrets.toml
+
+# Python environment
+venv/
+__pycache__/
+*.pyc
+
+# Generated files and databases
+output/
+
+# Private data and local tests
+Data/
+test_ai.py
+
+# Local backups
+app_backup_*.py
+
