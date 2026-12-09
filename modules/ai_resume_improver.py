@@ -7,32 +7,44 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 
-# --------------------------------------------------
-# PROJECT CONFIGURATION
-# --------------------------------------------------
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = PROJECT_ROOT / ".env"
 
 load_dotenv(dotenv_path=ENV_FILE)
 
-API_KEY = os.getenv("OPENAI_API_KEY")
-
 MODEL_NAME = "gpt-6-luna"
 
 
-# --------------------------------------------------
-# OPENAI CLIENT
-# --------------------------------------------------
+def get_openai_api_key():
+    # First, check the local .env file or environment.
+    api_key = os.getenv("OPENAI_API_KEY")
+
+    if api_key:
+        return api_key
+
+    # If unavailable, check Streamlit Cloud secrets.
+    try:
+        import streamlit as st
+        return st.secrets["OPENAI_API_KEY"]
+
+    except Exception:
+        return None
+
 
 def get_openai_client():
 
-    if not API_KEY:
+    api_key = get_openai_api_key()
+
+    if not api_key:
         raise ValueError(
-            "OpenAI API key not found. Check your .env file."
+            "OpenAI API key not found. "
+            "Configure OPENAI_API_KEY in .env "
+            "or Streamlit Cloud secrets."
         )
 
-    return OpenAI(api_key=API_KEY)
+    return OpenAI(api_key=api_key)
+
 
 
 # --------------------------------------------------
